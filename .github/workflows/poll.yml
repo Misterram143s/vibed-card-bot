@@ -1,0 +1,49 @@
+name: Telegram poll
+
+# GitHub's cron is the host: every run handles whatever messages arrived since
+# the last one. GitHub can delay a scheduled run by a few minutes under load,
+# so a reply can take up to about ten minutes to land.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One run at a time: two overlapping polls would answer the same update twice.
+concurrency:
+  group: telegram-poll
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore cards and offset from the state branch
+        run: |
+          git fetch --depth=1 origin state || true
+          git checkout FETCH_HEAD -- cards.json state 2>/dev/null || echo "no saved state yet"
+
+      - name: Answer pending messages
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 once.py
+
+      - name: Save cards and offset back to the state branch
+        run: |
+          git config user.name "vibed-card-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan state-save
+          git rm -r --cached . >/dev/null
+          mkdir -p state
+          git add -f cards.json state
+          if git diff --cached --quiet; then
+            echo "state unchanged"
+          else
+            git commit -m "state: cards and offset $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push --force origin HEAD:state
+          fi
