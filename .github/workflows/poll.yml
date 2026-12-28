@@ -48,3 +48,5 @@ jobs:
             git commit -m "state: cards and offset $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git push --force origin HEAD:state
           fi
+
+# Re-registered 2026-12-28: schedules only start once the workflow is on the default branch.
