@@ -40,7 +40,8 @@ jobs:
           git checkout --orphan state-save
           git rm -r --cached . >/dev/null
           mkdir -p state
-          git add -f cards.json state
+          git add -f state
+          if [ -f cards.json ]; then git add -f cards.json; fi
           if git diff --cached --quiet; then
             echo "state unchanged"
           else
