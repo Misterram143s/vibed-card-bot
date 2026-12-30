@@ -1,0 +1,16 @@
+name = "carddesk-bot"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# The cron trigger is the host: every run answers whatever arrived since the
+# last one, so a reply lands within about a minute.
+[triggers]
+crons = ["* * * * *"]
+
+# Card state and the Telegram offset. Namespace "CARDS".
+[[kv_namespaces]]
+binding = "CARDS"
+id = "18925852e61b475baf9db60a8cb2fed8"
+
+# Secrets are set with `wrangler secret put` and never live in this file:
+#   TELEGRAM_BOT_TOKEN, VIBED_API_KEY, CARDHOLDER_PHONE
