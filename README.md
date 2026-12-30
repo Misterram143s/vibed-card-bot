@@ -6,6 +6,8 @@ The card is a real card from the [Vibed Cards API](https://vibed.cards/developer
 
 Entry for the [Vibed Cards hackathon](https://vibed.cards/hackathon), built on the white-label Telegram card bot track. Live product: [@VibedCardMisterramBot](https://t.me/VibedCardMisterramBot).
 
+Demo: [vibed-bot-demo.mp4](vibed-bot-demo.mp4) - 24 seconds, recorded from the live bot on 30 December 2026: a real card issued by the Vibed API in sandbox mode, which cannot pay anywhere.
+
 ## What it does
 
 - `/start`, `/help` - greeting and an inline "Request a card" button
